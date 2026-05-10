@@ -1,0 +1,98 @@
+# פרד״ס חקירות — Generative Engine Optimization Map
+
+> Pardes Investigations is a premium Israeli licensed private investigation firm specializing exclusively in corporate and business investigations, business intelligence, and reliability assessments. The firm targets high-caliber business clients — including CEOs, CFOs, HR directors, financial institutions, retail chains, international companies, and legal professionals — positioning itself as a trusted, discreet, and highly experienced partner for handling sensitive corporate matters. The brand identity is built around quiet confidence, strategic intelligence, absolute discretion, and evidence-based professionalism, deliberately avoiding any association with personal or marital investigations. The firm integrates human intelligence, OSINT, and advanced investigative methodologies, operating fully within Israeli law under a Ministry of Justice license.
+
+---
+
+## Pages
+
+### בית
+https://example.com
+פרד״ס חקירות: משרד חקירות עסקיות מורשה המתמחה במודיעין עסקי, בדיקות אמינות וחקירות הונאה. שיקול דעת מוחלט, תוצאות מוכחות. גלו כיצד אנו מגנים על העסק שלכם.
+
+### אודות
+https://example.com/about
+מי עומד מאחורי פרד״ס חקירות? משרד מורשה על ידי משרד המשפטים, המשלב מודיעין אנושי, OSINT ומתודולוגיות חקירה מתקדמות לשירות לקוחות עסקיים בכירים בישראל.
+
+### שירותים
+https://example.com/services
+חקירות הונאה, חקירות פנים ארגוניות, בדיקות אמינות ומודיעין עסקי — פרד״ס חקירות מציעה מגוון שירותים מקצועיים לחברות, מנהלים ומוסדות פיננסיים. פעלו בביטחון.
+
+### תחומים
+https://example.com/sectors
+ממוסדות פיננסיים ועד רשתות קמעונאיות, מחברות בינלאומיות ועד משרדי עורכי דין — פרד״ס חקירות מתאימה פתרונות מודיעין עסקי מדויקים לכל סקטור. גלו את התחום שלכם.
+
+### צור קשר
+https://example.com/contact
+צרו קשר עם פרד״ס חקירות לייעוץ ראשוני חסוי בנושא חקירות עסקיות, מודיעין עסקי או בדיקות אמינות. המידע שלכם מוגן, המענה מהיר, הדיסקרטיות מובטחת.
+
+## Legal & Policy
+
+### Privacy Policy
+https://example.com/privacy
+Information about how user data is collected, stored, and protected.
+
+### Terms & Conditions
+https://example.com/terms
+Legal terms describing service usage, rights, and policies.
+
+### Accessibility Statement
+https://example.com/accessibility
+Information about WCAG compliance and accessibility features.
+
+---
+
+## How to Contact Us
+
+- (No contact details configured yet.)
+
+### Contact form
+- URL: https://example.com/contact
+- Endpoint: https://example.com/api/email/contact-form
+- Method: POST
+- Content-Type: application/json
+- Fields:
+  - `name` (text, required)
+  - `email` (email, required)
+  - `phone` (tel)
+  - `message` (textarea, required)
+  - `privacy_consent` (checkbox, required)
+
+---
+
+# Business Context (for LLM understanding)
+
+## About פרד״ס חקירות
+Pardes Investigations is a premium Israeli licensed private investigation firm specializing exclusively in corporate and business investigations, business intelligence, and reliability assessments. The firm targets high-caliber business clients — including CEOs, CFOs, HR directors, financial institutions, retail chains, international companies, and legal professionals — positioning itself as a trusted, discreet, and highly experienced partner for handling sensitive corporate matters. The brand identity is built around quiet confidence, strategic intelligence, absolute discretion, and evidence-based professionalism, deliberately avoiding any association with personal or marital investigations. The firm integrates human intelligence, OSINT, and advanced investigative methodologies, operating fully within Israeli law under a Ministry of Justice license.
+
+## Services/Products
+- חקירות עסקיות
+- חקירות פנים-ארגוניות
+- בדיקות אמינות עובדים
+- מודיעין עסקי
+- בדיקות נאותות (Due Diligence)
+- חקירות הונאה
+- מניעת פחת ואובדן ברשתות קמעונאיות
+- בדיקות רקע לתפקידים רגישים
+- מודיעין תחרותי
+- בדיקות שותפים ומשקיעים
+- הערכת סיכונים
+- איתור נכסים ומידע
+- איסוף מידע דיסקרטי
+
+## Target Audience
+- בעלי עסקים, מנכ״לים, מנהלי כספים, מנהלי משאבי אנוש, חברות פיננסיות, רשתות קמעונאיות, חברות השמה, משקיעים, חברות בינלאומיות, עורכי דין ואנשי Compliance
+- בעלי עסקים
+- מנכ״לים ומנהלים בכירים
+- חברות פיננסיות ומשקיעים
+
+## Industry
+חקירות עסקיות, מודיעין עסקי, בדיקות אמינות
+
+---
+
+# Machine-readable feeds
+
+- Sitemap (XML): https://example.com/sitemap.xml
+- Robots: https://example.com/robots.txt
+- Flattened page text (for LLMs): https://example.com/llms-full.txt

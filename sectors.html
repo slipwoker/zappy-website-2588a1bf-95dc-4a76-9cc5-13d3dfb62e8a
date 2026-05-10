@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <title>בכל ענף, בכל אתגר — פרד״ס חקירות</title>
+    <meta name="description" content="ממוסדות פיננסיים ועד רשתות קמעונאיות, מחברות בינלאומיות ועד משרדי עורכי דין — פרד״ס חקירות מתאימה פתרונות מודיעין עסקי מדויקים לכל סקטור. גלו את התחום שלכם.">
+    <meta name="keywords" content="חקירות עסקיות בישראל, מודיעין עסקי, חקירות פרטיות, חקירות הונאה">
+    
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512x512.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <!-- Zappy Analytics -->
+<script>
+(function() {
+  'use strict';
+  
+  // Configuration
+  var config = {
+    websiteId: '2588a1bf-95dc-4a76-9cc5-13d3dfb62e8a',
+    apiUrl: 'https://api.zappy5.com/api/analytics/track',
+    sessionDuration: 30 * 60 * 1000, // 30 minutes
+    visitorDuration: 30 * 24 * 60 * 60 * 1000, // 30 days
+    trackPageViews: true,
+    trackClicks: true,
+    trackFormSubmissions: true
+  };
+  
+  // Generate or retrieve persistent visitor ID (30 days)
+  function getVisitorId() {
+    var visitorKey = 'zappy_visitor_' + config.websiteId;
+    var visitor = null;
+    
+    try {
+      visitor = localStorage.getItem(visitorKey);
+      if (visitor) {
+        var visitorData = JSON.parse(visitor);
+        var now = Date.now();
+        
+        // Check if visitor ID is still valid (30 days)
+        if (now - visitorData.created < config.visitorDuration) {
+          // Update last seen timestamp
+          visitorData.lastSeen = now;
+          localStorage.setItem(visitorKey, JSON.stringify(visitorData));
+          return visitorData.id;
+        }
+      }
+    } catch (e) {
+      console.warn('Zappy Analytics: LocalStorage not available');
+    }
+    
+    // Generate new visitor ID
+    var newVisitorId = 'zv_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    
+    try {
+      localStorage.setItem(visitorKey, JSON.stringify({
+        id: newVisitorId,
+        created: Date.now(),
+        lastSeen: Date.now()
+      }));
+    } catch (e) {
+      // Continue without local storage
+    }
+    
+    return newVisitorId;
+  }
+  
+  // Generate or retrieve session ID (30 minutes)
+  function getSessionId() {
+    var sessionKey = 'zappy_session_' + config.websiteId;
+    var session = null;
+    
+    try {
+      session = sessionStorage.getItem(sessionKey);
+      if (session) {
+        var sessionData = JSON.parse(session);
+        var now = Date.now();
+        
+        // Check if session is still valid
+        if (now - sessionData.timestamp < config.sessionDuration) {
+          // Update timestamp
+          sessionData.timestamp = now;
+          sessionStorage.setItem(sessionKey, JSON.stringify(sessionData));
+          return sessionData.id;
+        }
+      }
+    } catch (e) {
+      console.warn('Zappy Analytics: SessionStorage not available');
+    }
+    
+    // Generate new session ID
+    var newSessionId = 'zs_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    
+    try {
+      sessionStorage.setItem(sessionKey, JSON.stringify({
+        id: newSessionId,
+        timestamp: Date.now()
+      }));
+    } catch (e) {
+      // Continue without session storage
+    }
+    
+    return newSessionId;
+  }
+  
+  var visitorId = getVisitorId();
+  var sessionId = getSessionId();
+  
+  // Track an event
+  function trackEvent(eventType, data) {
+    data = data || {};
+    
+    var eventData = {
+      website_id: config.websiteId,
+      event_type: eventType,
+      page_path: window.location.pathname,
+      referrer: document.referrer || 'direct',
+      visitor_id: visitorId,
+      session_id: sessionId,
+      metadata: data
+    };
+    
+    // Use sendBeacon if available (better for page unload events)
+    if (navigator.sendBeacon) {
+      var blob = new Blob([JSON.stringify(eventData)], { type: 'application/json' });
+      navigator.sendBeacon(config.apiUrl, blob);
+    } else {
+      // Fallback to fetch
+      fetch(config.apiUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(eventData),
+        keepalive: true
+      }).catch(function(error) {
+        console.warn('Zappy Analytics: Failed to track event', error);
+      });
+    }
+  }
+  
+  // Track page view
+  if (config.trackPageViews) {
+    trackEvent('pageview', {
+      title: document.title,
+      url: window.location.href
+    });
+  }
+  
+  // Track clicks on important elements
+  if (config.trackClicks) {
+    document.addEventListener('click', function(e) {
+      var target = e.target;
+      
+      // Track button clicks (counted as actions)
+      if (target.tagName === 'BUTTON' || target.closest('button')) {
+        var button = target.tagName === 'BUTTON' ? target : target.closest('button');
+        trackEvent('click', {
+          element: 'button',
+          text: button.textContent.trim().substring(0, 100),
+          id: button.id || null,
+          class: button.className || null
+        });
+      }
+      
+      // Track link clicks (navigation - not counted as actions)
+      else if (target.tagName === 'A' || target.closest('a')) {
+        var link = target.tagName === 'A' ? target : target.closest('a');
+        trackEvent('navigation', {
+          element: 'link',
+          text: link.textContent.trim().substring(0, 100),
+          href: link.href,
+          external: link.hostname !== window.location.hostname
+        });
+      }
+    }, true);
+  }
+  
+  // Track form submissions
+  if (config.trackFormSubmissions) {
+    document.addEventListener('submit', function(e) {
+      var form = e.target;
+      
+      trackEvent('form_submit', {
+        form_id: form.id || null,
+        form_name: form.name || null,
+        form_action: form.action || null,
+        form_method: form.method || 'GET'
+      });
+    }, true);
+  }
+  
+  // Track time on page (send on page unload)
+  var pageLoadTime = Date.now();
+  
+  window.addEventListener('beforeunload', function() {
+    var timeOnPage = Math.floor((Date.now() - pageLoadTime) / 1000); // in seconds
+    
+    trackEvent('page_unload', {
+      time_on_page: timeOnPage,
+      page_path: window.location.pathname
+    });
+  });
+  
+  // Expose tracking function globally for custom events
+  window.zappyAnalytics = {
+    track: trackEvent,
+    getVisitorId: function() { return visitorId; },
+    getSessionId: function() { return sessionId; }
+  };
+  
+})();
+</script>
+<!-- End Zappy Analytics -->
+    <meta property="og:title" content="בכל ענף, בכל אתגר — פרד״ס חקירות">
+    <meta property="og:description" content="ממוסדות פיננסיים ועד רשתות קמעונאיות, מחברות בינלאומיות ועד משרדי עורכי דין — פרד״ס חקירות מתאימה פתרונות מודיעין עסקי מדויקים לכל סקטור. גלו את התחום שלכם.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="בכל ענף, בכל אתגר — פרד״ס חקירות">
+    <meta name="twitter:description" content="ממוסדות פיננסיים ועד רשתות קמעונאיות, מחברות בינלאומיות ועד משרדי עורכי דין — פרד״ס חקירות מתאימה פתרונות מודיעין עסקי מדויקים לכל סקטור. גלו את התחום שלכם.">
+    <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+
+  
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512x512.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <!-- Cookie Consent -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.css">
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.umd.js"></script>
+    <!-- Mickidum Accessibility Toolbar -->
+    <script src="https://cdn.jsdelivr.net/gh/mickidum/acc_toolbar/acctoolbar/acctoolbar.min.js"></script>
+    <link rel="stylesheet" href="/styles.css">
+
+    <style id="zappy-dropdown-submenu-styles">
+      /* ========== DESKTOP DROPDOWN SUBMENU STYLES ========== */
+      /* Base styles for dropdown submenus - parent must be positioned */
+      .nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu) { position: relative; }
+      /* Submenu base - hidden by default */
+      .nav-menu .sub-menu, nav .sub-menu, .navbar .sub-menu, #navMenu .sub-menu { display: block !important; position: absolute !important; top: 100%; left: 0; min-width: 220px; background: white; border-radius: 8px; box-shadow: 0 8px 25px rgba(0,0,0,0.15); padding: 8px 0; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease; z-index: 1000; list-style: none; pointer-events: none; }
+      /* CRITICAL: Desktop hover styles to show dropdown */
+      .nav-menu li:hover > .sub-menu, nav li:hover > .sub-menu, .navbar li:hover > .sub-menu, #navMenu li:hover > .sub-menu { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; pointer-events: auto !important; }
+      /* Submenu item styling */
+      .sub-menu li { list-style: none; margin: 0; padding: 0; }
+      .sub-menu a { display: block !important; padding: 10px 16px !important; color: var(--text-dark, #333) !important; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background-color 0.2s; }
+      .sub-menu .zappy-nav-child > a { padding-left: 28px !important; font-size: 0.9em !important; opacity: 0.85 !important; }
+      [dir="rtl"] .sub-menu .zappy-nav-child > a, html[lang="he"] .sub-menu .zappy-nav-child > a, html[lang="ar"] .sub-menu .zappy-nav-child > a { padding-left: 10px !important; padding-right: 28px !important; }
+      .sub-menu .zappy-nav-parent > a { font-weight: 600 !important; }
+      .sub-menu a:hover { background-color: #f5f5f5; }
+      /* RTL (Hebrew/Arabic) dropdown positioning */
+      [dir="rtl"] .nav-menu .sub-menu, [dir="rtl"] nav .sub-menu, [dir="rtl"] .navbar .sub-menu, html[lang="he"] .nav-menu .sub-menu, html[lang="he"] nav .sub-menu, html[lang="he"] .navbar .sub-menu, html[lang="ar"] .nav-menu .sub-menu, html[lang="ar"] nav .sub-menu, html[lang="ar"] .navbar .sub-menu { left: auto !important; right: 0 !important; }
+      /* Hide empty dropdown menus (exclude catalog sub-menus that use <a> children instead of <li>) */
+      .sub-menu:empty, .sub-menu:not(:has(li:not(.zappy-hidden-menu-item))):not(:has(> a)), .sub-menu:not(:has(li)):not(:has(> a)) { display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+      /* Desktop: show submenu on Menu Group hover */
+      li:has(.menu-group-title):hover > .sub-menu { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; pointer-events: auto !important; }
+      /* Menu Group title styling */
+      .nav-menu > li > .menu-group-title, #navMenu > li > .menu-group-title { display: inline-block; padding: 0.5rem 1rem; cursor: default; user-select: none; }
+      
+      /* ========== MOBILE SUBMENU STYLES ========== */
+      @media (max-width: 768px) {
+        .nav-menu .sub-menu, nav .sub-menu, .navbar .sub-menu, #navMenu .sub-menu { position: static !important; transform: none !important; box-shadow: none !important; background: transparent !important; max-height: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: max-height 0.3s ease, opacity 0.3s ease; padding: 0 !important; border-radius: 0 !important; }
+        .navbar .sub-menu.mobile-expanded, .nav-menu .sub-menu.mobile-expanded, #navMenu .sub-menu.mobile-expanded { max-height: none !important; overflow-y: visible !important; opacity: 1 !important; visibility: visible !important; padding: 8px 0 8px 16px !important; }
+        [dir="rtl"] .sub-menu.mobile-expanded, html[lang="he"] .sub-menu.mobile-expanded { padding: 8px 16px 8px 0 !important; }
+        /* Disable hover behavior on mobile */
+        .nav-menu li:hover > .sub-menu, nav li:hover > .sub-menu, .navbar li:hover > .sub-menu, #navMenu li:hover > .sub-menu { opacity: 0; visibility: hidden; pointer-events: none; }
+        .nav-menu li > .sub-menu.mobile-expanded, nav li > .sub-menu.mobile-expanded, .navbar li > .sub-menu.mobile-expanded, #navMenu li > .sub-menu.mobile-expanded { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
+        .nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu) { display: flex !important; flex-wrap: wrap !important; align-items: center !important; position: relative !important; min-height: 44px !important; }
+        .nav-menu li:has(.sub-menu) > a, nav li:has(.sub-menu) > a, .navbar li:has(.sub-menu) > a, #navMenu li:has(.sub-menu) > a { flex: 1 !important; min-width: 0 !important; }
+        .nav-menu li:has(.sub-menu) > .menu-group-title, nav li:has(.sub-menu) > .menu-group-title, .navbar li:has(.sub-menu) > .menu-group-title, #navMenu li:has(.sub-menu) > .menu-group-title { flex: 1 !important; min-width: 0 !important; padding: 0 !important; line-height: inherit !important; }
+        .nav-menu li:has(.sub-menu) > .sub-menu, nav li:has(.sub-menu) > .sub-menu, .navbar li:has(.sub-menu) > .sub-menu, #navMenu li:has(.sub-menu) > .sub-menu { flex-basis: 100% !important; width: 100% !important; }
+        .nav-menu li:has(.sub-menu) > a [class*="chevron"], .nav-menu li:has(.sub-menu) > a [class*="arrow"], .nav-menu li:has(.sub-menu) > a .fa-chevron-down, .nav-menu li:has(.sub-menu) > a .fa-angle-down, nav li:has(.sub-menu) > a [class*="chevron"], nav li:has(.sub-menu) > a [class*="arrow"], #navMenu li:has(.sub-menu) > a [class*="chevron"], #navMenu li:has(.sub-menu) > a [class*="arrow"] { display: none !important; visibility: hidden !important; }
+        .mobile-submenu-toggle { display: flex !important; align-items: center !important; justify-content: center !important; width: 44px !important; height: auto !important; background: transparent !important; border: none !important; cursor: pointer !important; color: var(--text-light) !important; position: static !important; flex-shrink: 0 !important; align-self: stretch !important; z-index: 2 !important; padding: 0 !important; margin: 0 !important; }
+        .mobile-submenu-toggle::after { content: '' !important; width: 0 !important; height: 0 !important; border-left: 6px solid transparent !important; border-right: 6px solid transparent !important; border-top: 7px solid currentColor !important; transition: transform 0.3s ease !important; }
+        .mobile-submenu-toggle.expanded::after { transform: rotate(180deg) !important; }
+        .sub-menu a { padding: 10px 0 !important; display: block !important; color: var(--text-light) !important; white-space: normal !important; }
+        .sub-menu .zappy-nav-child > a { padding-left: 28px !important; font-size: 0.9em !important; opacity: 0.85 !important; }
+        [dir="rtl"] .sub-menu .zappy-nav-child > a, html[lang="he"] .sub-menu .zappy-nav-child > a, html[lang="ar"] .sub-menu .zappy-nav-child > a { padding-left: 0 !important; padding-right: 28px !important; }
+        .sub-menu .zappy-nav-parent > a { font-weight: 600 !important; }
+        .nav-menu.active, #navMenu.active { max-width: 100vw !important; overflow-x: hidden !important; box-sizing: border-box !important; }
+        .navbar .sub-menu li a, nav.navbar .sub-menu li a, .zappy-products-dropdown .sub-menu a { color: var(--text-light) !important; }
+      }
+      @media (min-width: 769px) { .mobile-submenu-toggle { display: none !important; } }
+    </style>
+
+    <style id="zappy-widget-visibility">
+      html[dir="rtl"] .whatsapp-float { right: 20px !important; left: auto !important; }
+      html[dir="ltr"] .whatsapp-float, html:not([dir]) .whatsapp-float { left: 20px !important; right: auto !important; }
+      html[dir="rtl"] #mic-access-tool-general-button, html[dir="rtl"] .mic-access-tool-general-button,
+      html[dir="rtl"] #mic-init-access-tool .mic-access-tool-general-button,
+      html[dir="rtl"] #mic-init-access-tool #mic-access-tool-general-button,
+      html[dir="rtl"] ._access-icon { left: 20px !important; right: auto !important; }
+      html[dir="ltr"] #mic-access-tool-general-button, html[dir="ltr"] .mic-access-tool-general-button,
+      html[dir="ltr"] #mic-init-access-tool .mic-access-tool-general-button,
+      html[dir="ltr"] #mic-init-access-tool #mic-access-tool-general-button,
+      html[dir="ltr"] ._access-icon,
+      html:not([dir]) #mic-access-tool-general-button, html:not([dir]) .mic-access-tool-general-button,
+      html:not([dir]) #mic-init-access-tool .mic-access-tool-general-button,
+      html:not([dir]) #mic-init-access-tool #mic-access-tool-general-button,
+      html:not([dir]) ._access-icon { right: 20px !important; left: auto !important; }
+      @media (max-width: 768px) { .whatsapp-float { display: flex !important; } }
+      @media (min-width: 769px) { .whatsapp-float { display: flex !important; } }
+      @media (max-width: 768px) {
+        #mic-access-tool-general-button, .mic-access-tool-general-button,
+        #mic-init-access-tool .mic-access-tool-general-button, #mic-init-access-tool #mic-access-tool-general-button,
+        ._access-icon { display: flex !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
+        #mic-access-tool-box.opened-mic-access-tool, .mic-access-tool-box.opened-mic-access-tool,
+        #mic-init-access-tool #mic-access-tool-box.opened-mic-access-tool {
+          visibility: visible !important; opacity: 1 !important; pointer-events: auto !important;
+        }
+      }
+      @media (min-width: 769px) {
+        #mic-access-tool-general-button, .mic-access-tool-general-button,
+        #mic-init-access-tool .mic-access-tool-general-button, #mic-init-access-tool #mic-access-tool-general-button,
+        ._access-icon { display: flex !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
+        #mic-access-tool-box.opened-mic-access-tool, .mic-access-tool-box.opened-mic-access-tool,
+        #mic-init-access-tool #mic-access-tool-box.opened-mic-access-tool {
+          visibility: visible !important; opacity: 1 !important; pointer-events: auto !important;
+        }
+      }
+    </style>
+</head>
+<body>
+<nav class="navbar" dir="rtl">
+  <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+    <svg class="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+    <svg class="close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" style="display: none;">
+      <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+  </button>
+
+  <button class="phone-header-btn" data-phone="" aria-label="Call">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+    </svg>
+  </button>
+
+  <div class="nav-container">
+    <div class="nav-right-group"><div class="nav-brand">
+      <a href="/" class="logo-link"><img class="logo" src="/assets/site--------image-1.webp" alt="פרד״ס חקירות"></a>
+    </div><ul class="nav-menu" id="navMenu"><li><a href="/">בית</a></li><li><a href="/about">אודות</a></li><li><a href="/services">שירותים</a></li><li><a href="/sectors">תחומים</a></li></ul></div>
+
+    
+
+    <div class="nav-cta-container">
+      <a href="/contact" class="nav-cta-btn">צור קשר</a>
+    </div>
+  </div>
+</nav>
+<script>
+
+// Navbar Mobile Menu Toggle and Contrast Fix
+(function() {
+  // Use 'load' event instead of 'DOMContentLoaded' to ensure we run AFTER all other scripts
+  window.addEventListener('load', function() {
+    
+    // FIX MOBILE BUTTON CONTRAST
+    // Detect navbar background color and apply contrasting color to mobile buttons
+    const navbar = document.querySelector('.navbar, nav, header');
+    if (!navbar) {
+      console.log('[Navbar] Navbar element not found');
+      return;
+    }
+    
+    // DECLARE VARIABLES EARLY to avoid Temporal Dead Zone errors
+    // These are used in multiple places below
+    let mobileToggle = document.getElementById('mobileToggle') ||
+                       document.querySelector('.mobile-toggle') ||
+                       document.querySelector('.hamburger') ||
+                       document.querySelector('.hamburger-menu') ||
+                       document.querySelector('.menu-toggle') ||
+                       document.querySelector('.burger-menu') ||
+                       document.querySelector('[aria-label="Menu"]') ||
+                       document.querySelector('[aria-label="תפריט"]');
+    
+    const phoneBtn = document.querySelector('.phone-header-btn');
+    
+    const computedStyle = window.getComputedStyle(navbar);
+    let bgColor = computedStyle.backgroundColor;
+    
+    console.log('[Navbar] Initial navbar background:', bgColor);
+    
+    // Check if background is transparent or rgba with 0 alpha
+    const isTransparent = bgColor === 'transparent' || 
+                         bgColor === 'rgba(0, 0, 0, 0)' ||
+                         (bgColor.startsWith('rgba') && bgColor.includes(', 0)'));
+    
+    if (isTransparent) {
+      // Check for background-image or gradient
+      const bgImage = computedStyle.backgroundImage;
+      if (bgImage && bgImage !== 'none') {
+        console.log('[Navbar] Navbar has background image/gradient, using dark text');
+        bgColor = 'rgb(240, 240, 240)'; // Assume light background
+      } else {
+        // Transparent navbar - check body background
+        const bodyBg = window.getComputedStyle(document.body).backgroundColor;
+        console.log('[Navbar] Navbar transparent, using body background:', bodyBg);
+        bgColor = bodyBg;
+      }
+    }
+    
+    // Calculate luminance to determine if background is light or dark
+    const rgb = bgColor.match(/\d+/g);
+    if (rgb && rgb.length >= 3) {
+      const r = parseInt(rgb[0]);
+      const g = parseInt(rgb[1]);
+      const b = parseInt(rgb[2]);
+      const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      
+      // Mobile button colors are set by Claude's AI-generated CSS (same as .nav-menu a)
+      // No dynamic color overrides needed - colors come from the generated navbar CSS
+      console.log('[Navbar] Mobile button colors preserved from Claude CSS (luminance:', luminance.toFixed(2) + ')');
+      
+      // FIX ICON SIZES - Ensure SVGs are properly sized and visible
+      // INJECT CRITICAL CSS TO OVERRIDE ANY CONFLICTING RULES
+      const criticalCSS = document.createElement('style');
+      criticalCSS.id = 'zappy-mobile-nav-fix';
+      const htmlLang = document.documentElement.lang || 'en';
+      const htmlDir = document.documentElement.dir || 'ltr';
+      // Check both dir attribute AND lang for RTL detection
+      // dir="rtl" is the most reliable indicator
+      const isRTL = htmlDir === 'rtl' || htmlLang === 'he' || htmlLang === 'ar';
+      
+      criticalCSS.textContent = `
+        /* Hide mobile buttons on desktop, show only on mobile */
+        @media (min-width: 769px) {
+          .mobile-toggle,
+          .phone-header-btn {
+            display: none !important;
+          }
+        }
+        
+        /* Show and position mobile buttons correctly on mobile */
+        @media (max-width: 768px) {
+          .mobile-toggle,
+          .phone-header-btn {
+            position: absolute !important;
+            top: 0 !important;
+            bottom: 0 !important;
+            margin-top: auto !important;
+            margin-bottom: auto !important;
+            z-index: 1001 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 36px !important;
+            height: 36px !important;
+            border-radius: 50% !important;
+            border: none !important;
+            cursor: pointer !important;
+            padding: 6px !important;
+            background: none !important;
+            color: var(--nav-text, var(--text-light)) !important;
+            touch-action: manipulation !important;
+            -webkit-tap-highlight-color: transparent !important;
+          }
+          
+          /* LTR positioning (default): hamburger LEFT, phone RIGHT */
+          html:not([dir="rtl"]):not([lang="he"]):not([lang="ar"]) .mobile-toggle,
+          html[dir="ltr"] .mobile-toggle {
+            left: 12px !important;
+            right: auto !important;
+          }
+          html:not([dir="rtl"]):not([lang="he"]):not([lang="ar"]) .phone-header-btn,
+          html[dir="ltr"] .phone-header-btn {
+            right: 12px !important;
+            left: auto !important;
+          }
+          
+          /* RTL positioning: hamburger RIGHT, phone LEFT */
+          html[dir="rtl"] .mobile-toggle,
+          html[lang="he"] .mobile-toggle,
+          html[lang="ar"] .mobile-toggle {
+            right: 12px !important;
+            left: auto !important;
+          }
+          html[dir="rtl"] .phone-header-btn,
+          html[lang="he"] .phone-header-btn,
+          html[lang="ar"] .phone-header-btn {
+            left: 12px !important;
+            right: auto !important;
+          }
+          
+          /* CRITICAL: Ensure nav-container has min-height on mobile */
+          /* All children are positioned absolutely/fixed on mobile, so height:auto collapses to 0 */
+          .nav-container {
+            min-height: 70px !important;
+            position: relative !important;
+          }
+          
+          /* Ensure SVG icons are properly sized and inherit color */
+          .mobile-toggle svg,
+          .phone-header-btn svg {
+            width: 24px !important;
+            height: 24px !important;
+            /* Don't force display - let JavaScript control hamburger/close toggle */
+          }
+          
+          /* Reset nav-cta-container on mobile - remove desktop box-shadow/padding */
+          /* that creates a visible ghost box when CTA button is hidden */
+          .nav-cta-container {
+            box-shadow: none !important;
+            padding: 0 !important;
+          }
+          
+          /* Hide nav-cta-container entirely on mobile when there's no lang-switcher */
+          /* (only the CTA button is inside, and it's hidden on mobile) */
+          .nav-cta-container:not(:has(.lang-switcher)) {
+            display: none !important;
+          }
+          
+          /* CRITICAL: Prevent hero image fade gradient from bleeding over headline text */
+          /* The .image-fade-gradient has bottom: -30px (extends below parent) */
+          /* On mobile stacked layout, this overlaps the h1 text below the image */
+          .hero-image-column {
+            overflow: hidden !important;
+          }
+          .image-fade-gradient {
+            bottom: 0 !important;
+          }
+          
+          /* Hide desktop language switcher on mobile - hamburger menu handles it */
+          /* High specificity to override stored CSS */
+          .lang-switcher,
+          .nav-cta-container .lang-switcher,
+          .nav-container .lang-switcher,
+          .navbar .lang-switcher,
+          .navbar .nav-cta-container .lang-switcher {
+            display: none !important;
+          }
+        }
+      `;
+      
+      // Remove existing fix if present and inject new one
+      const existing = document.getElementById('zappy-mobile-nav-fix');
+      if (existing) existing.remove();
+      document.head.appendChild(criticalCSS);
+      
+      console.log('[Navbar] Critical CSS injected for mobile nav positioning');
+      
+      // ONLY apply inline positioning styles on mobile viewport
+      // On desktop, the CSS handles hiding these buttons with display: none
+      // Inline styles were breaking desktop layout by overriding CSS
+      const isMobileViewport = window.innerWidth <= 768;
+      
+      if (mobileToggle) {
+        // Icon sizing applies to all viewports for consistency
+        const hamburgerIcon = mobileToggle.querySelector('.hamburger-icon');
+        const closeIcon = mobileToggle.querySelector('.close-icon');
+        
+        if (hamburgerIcon) {
+          hamburgerIcon.style.setProperty('width', '24px', 'important');
+          hamburgerIcon.style.setProperty('height', '24px', 'important');
+          hamburgerIcon.style.setProperty('display', 'block', 'important'); // Show hamburger by default
+        }
+        if (closeIcon) {
+          closeIcon.style.setProperty('width', '24px', 'important');
+          closeIcon.style.setProperty('height', '24px', 'important');
+          closeIcon.style.setProperty('display', 'none', 'important'); // Hide close icon by default
+        }
+        
+        // ONLY set positioning inline styles on mobile
+        if (isMobileViewport) {
+          mobileToggle.style.setProperty('position', 'absolute', 'important');
+          mobileToggle.style.setProperty('top', '0', 'important');
+          mobileToggle.style.setProperty('bottom', '0', 'important');
+          mobileToggle.style.setProperty('margin-top', 'auto', 'important');
+          mobileToggle.style.setProperty('margin-bottom', 'auto', 'important');
+          mobileToggle.style.setProperty('z-index', '1001', 'important');
+          
+          // Clear any inline left/right so CSS can take over based on html[dir]
+          mobileToggle.style.removeProperty('left');
+          mobileToggle.style.removeProperty('right');
+          
+          console.log('[Navbar] Mobile toggle positioning applied (mobile viewport)');
+        } else {
+          // On desktop, clear any positioning styles to let CSS handle it
+          mobileToggle.style.removeProperty('position');
+          mobileToggle.style.removeProperty('top');
+          mobileToggle.style.removeProperty('transform');
+          mobileToggle.style.removeProperty('z-index');
+          mobileToggle.style.removeProperty('left');
+          mobileToggle.style.removeProperty('right');
+          console.log('[Navbar] Desktop viewport - cleared mobile toggle inline positioning');
+        }
+      }
+      
+      if (phoneBtn) {
+        // Icon sizing applies to all viewports
+        const phoneIcon = phoneBtn.querySelector('svg');
+        if (phoneIcon) {
+          phoneIcon.style.width = '24px';
+          phoneIcon.style.height = '24px';
+          phoneIcon.setAttribute('width', '24');
+          phoneIcon.setAttribute('height', '24');
+        }
+        
+        // ONLY set positioning inline styles on mobile
+        if (isMobileViewport) {
+          phoneBtn.style.setProperty('position', 'absolute', 'important');
+          phoneBtn.style.setProperty('top', '0', 'important');
+          phoneBtn.style.setProperty('bottom', '0', 'important');
+          phoneBtn.style.setProperty('margin-top', 'auto', 'important');
+          phoneBtn.style.setProperty('margin-bottom', 'auto', 'important');
+          phoneBtn.style.setProperty('z-index', '1001', 'important');
+          
+          // Clear any inline left/right so CSS can take over based on html[dir]
+          phoneBtn.style.removeProperty('left');
+          phoneBtn.style.removeProperty('right');
+          
+          console.log('[Navbar] Phone button positioning applied (mobile viewport)');
+        } else {
+          // On desktop, clear any positioning styles to let CSS handle it
+          phoneBtn.style.removeProperty('position');
+          phoneBtn.style.removeProperty('top');
+          phoneBtn.style.removeProperty('transform');
+          phoneBtn.style.removeProperty('z-index');
+          phoneBtn.style.removeProperty('left');
+          phoneBtn.style.removeProperty('right');
+          console.log('[Navbar] Desktop viewport - cleared phone button inline positioning');
+        }
+      }
+    } else {
+      console.log('[Navbar] Could not parse background color:', bgColor);
+    }
+    
+    // MOBILE MENU TOGGLE
+    // Re-query in case DOM changed (mobileToggle already declared at top of function)
+    mobileToggle = document.getElementById('mobileToggle') ||
+                   document.querySelector('.mobile-toggle') ||
+                   document.querySelector('.hamburger') ||
+                   document.querySelector('.hamburger-menu') ||
+                   document.querySelector('.menu-toggle') ||
+                   document.querySelector('.burger-menu') ||
+                   document.querySelector('[aria-label="Menu"]') ||
+                   document.querySelector('[aria-label="תפריט"]');
+    
+    // EXPANDED SEARCH: Find nav menu by ID or class
+    const navMenu = document.getElementById('navMenu') ||
+                  document.querySelector('.nav-menu') ||
+                  document.querySelector('.nav-links') ||
+                  document.querySelector('nav ul:not(.submenu)');
+    
+    if (!mobileToggle || !navMenu) {
+      console.log('[Navbar] Mobile toggle or menu not found:', { toggle: !!mobileToggle, menu: !!navMenu });
+      return;
+    }
+    
+    // Ensure navMenu has ID for CSS targeting
+    if (!navMenu.id) {
+      navMenu.id = 'navMenu';
+    }
+    
+    console.log('[Navbar] Initializing mobile menu...');
+    
+    // Remove any existing event listeners by cloning the button
+    const newToggle = mobileToggle.cloneNode(true);
+    mobileToggle.parentNode.replaceChild(newToggle, mobileToggle);
+    
+    // Toggle menu handler (shared by click and touchend)
+    function handleToggle(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      
+      const hamburgerIcon = newToggle.querySelector('.hamburger-icon');
+      const closeIcon = newToggle.querySelector('.close-icon');
+      const isActive = navMenu.classList.contains('active');
+      
+      if (isActive) {
+        // Close menu
+        navMenu.classList.remove('active');
+        if (hamburgerIcon) hamburgerIcon.style.setProperty('display', 'block', 'important');
+        if (closeIcon) closeIcon.style.setProperty('display', 'none', 'important');
+        document.body.style.overflow = '';
+        console.log('[Navbar] Menu closed');
+      } else {
+        // Open menu
+        navMenu.classList.add('active');
+        if (hamburgerIcon) hamburgerIcon.style.setProperty('display', 'none', 'important');
+        if (closeIcon) closeIcon.style.setProperty('display', 'block', 'important');
+        document.body.style.overflow = 'hidden';
+        console.log('[Navbar] Menu opened');
+      }
+    }
+    
+    // Use click for desktop/emulation and touchend as iOS Safari fallback.
+    // Prevent double-fire with a timestamp guard.
+    var lastToggleTime = 0;
+    function guardedToggle(e) {
+      var now = Date.now();
+      if (now - lastToggleTime < 300) return;
+      lastToggleTime = now;
+      handleToggle(e);
+    }
+    
+    newToggle.addEventListener('click', guardedToggle);
+    newToggle.addEventListener('touchend', guardedToggle);
+    
+    // Close menu when clicking nav links (but NOT dropdown toggles)
+    const navLinks = navMenu.querySelectorAll('a');
+    navLinks.forEach(function(link) {
+      link.addEventListener('click', function() {
+        // Don't close if it's a dropdown child (unless it's a real navigation link)
+        if (this.getAttribute('href') === '#') return;
+        
+        const hamburgerIcon = newToggle.querySelector('.hamburger-icon');
+        const closeIcon = newToggle.querySelector('.close-icon');
+        
+        navMenu.classList.remove('active');
+        if (hamburgerIcon) hamburgerIcon.style.setProperty('display', 'block', 'important');
+        if (closeIcon) closeIcon.style.setProperty('display', 'none', 'important');
+        document.body.style.overflow = '';
+        console.log('[Navbar] Menu closed (link clicked)');
+      });
+    });
+    
+    // DROPDOWN MENU TOGGLE (for mobile and touch devices)
+    var dropdownToggles = navMenu.querySelectorAll('.dropdown-toggle');
+    dropdownToggles.forEach(function(toggle) {
+      toggle.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var parent = this.closest('.nav-dropdown');
+        if (!parent) return;
+        
+        // Close other open dropdowns at the same level
+        var siblings = parent.parentNode.querySelectorAll('.nav-dropdown.open');
+        siblings.forEach(function(sib) {
+          if (sib !== parent) sib.classList.remove('open');
+        });
+        
+        parent.classList.toggle('open');
+        console.log('[Navbar] Dropdown toggled:', parent.classList.contains('open') ? 'open' : 'closed');
+      });
+    });
+    
+    // Close dropdowns when clicking outside
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.nav-dropdown')) {
+        var openDropdowns = document.querySelectorAll('.nav-dropdown.open');
+        openDropdowns.forEach(function(dd) { dd.classList.remove('open'); });
+      }
+    });
+    
+    console.log('[Navbar] Dropdown handlers initialized for ' + dropdownToggles.length + ' dropdowns');
+    
+    // Phone button functionality (phoneBtn already declared at top of function)
+    if (phoneBtn) {
+      phoneBtn.addEventListener('click', function() {
+        // Get phone number from placeholder in page or use default
+        const phoneLinks = document.querySelectorAll('a[href^="tel:"]');
+        const phoneNumber = phoneLinks.length > 0 
+          ? phoneLinks[0].getAttribute('href').replace('tel:', '')
+          : '[business_phone]';
+        
+        window.location.href = 'tel:' + phoneNumber;
+        console.log('[Navbar] Phone button clicked');
+      });
+    }
+    
+    console.log('[Navbar] Mobile menu initialized successfully');
+    
+    // WhatsApp button visibility is now controlled via CSS (siteSettings).
+    // No JS-based desktop hiding — the button is visible on both mobile and desktop by default.
+  });
+})();
+
+</script>
+  
+  <main>
+    <section class="sectors-intro-section" data-layout-spec="תחומים-intro" dir="rtl">
+
+  <!-- Decorative background pattern overlay -->
+  <div class="sectors-intro-section__bg-pattern" aria-hidden="true"></div>
+
+  <!-- Decorative scan lines -->
+  <div class="sectors-intro-section__scan-lines" aria-hidden="true"></div>
+
+  <!-- Section watermark number -->
+  <div class="sectors-intro-section__watermark" aria-hidden="true">01</div>
+
+  <!-- Main container -->
+  <div class="sectors-intro-section__container">
+
+    <!-- Header block -->
+    <header class="sectors-intro-section__header">
+      <div class="sectors-intro-section__label-row">
+        <span class="sectors-intro-section__label">תחומי פעילות</span>
+        <span class="sectors-intro-section__label-line"></span>
+      </div>
+      <h1 class="sectors-intro-section__title">הסביבות שבהן<br>אנחנו פועלים</h1>
+      <p class="sectors-intro-section__subtitle">פרד״ס חקירות מלווה ארגונים, חברות ומוסדות פיננסיים בטיפול במידע רגיש, חשיפת הונאות, בדיקות אמינות ומודיעין עסקי — בכל מקום שבו שיקול הדעת, הראיות והדיסקרטיות הם הנכסים האמיתיים.</p>
+    </header>
+
+    <!-- Sector tiles grid -->
+    <div class="sectors-intro-section__grid">
+
+      <!-- Tile 1 -->
+      <article class="sectors-intro-section__tile">
+        <div class="sectors-intro-section__tile-icon" aria-hidden="true">
+          <svg data-element-type="icon" data-icon-type="svg" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="8" width="26" height="18" rx="0" stroke="currentColor" stroke-width="1.5"></rect>
+            <path d="M3 13h26" stroke="currentColor" stroke-width="1.5"></path>
+            <path d="M10 8V5h12v3" stroke="currentColor" stroke-width="1.5"></path>
+            <circle cx="16" cy="21" r="2" stroke="currentColor" stroke-width="1.5"></circle>
+          </svg>
+        </div>
+        <div class="sectors-intro-section__tile-content">
+          <h3 class="sectors-intro-section__tile-title">חקירות פנים ארגוניות</h3>
+          <p class="sectors-intro-section__tile-desc">חשיפת גניבות, הונאות, דליפות מידע ואיומים פנימיים בתוך הארגון — עם ממצאים מבוססי ראיות.</p>
+        </div>
+        <div class="sectors-intro-section__tile-accent" aria-hidden="true"></div>
+      </article>
+
+      <!-- Tile 2 -->
+      <article class="sectors-intro-section__tile">
+        <div class="sectors-intro-section__tile-icon" aria-hidden="true">
+          <svg data-element-type="icon" data-icon-type="svg" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="12" r="5" stroke="currentColor" stroke-width="1.5"></circle>
+            <path d="M6 27c0-5.523 4.477-10 10-10s10 4.477 10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"></path>
+            <path d="M22 6l4-4M26 6l-4-4" stroke="currentColor" stroke-width="1.5"></path>
+          </svg>
+        </div>
+        <div class="sectors-intro-section__tile-content">
+          <h3 class="sectors-intro-section__tile-title">בדיקות אמינות עובדים</h3>
+          <p class="sectors-intro-section__tile-desc">בחינה מעמיקה של מועמדים ועובדים בתפקידי מפתח — לפני גיוס, קידום או העברת סמכויות.</p>
+        </div>
+        <div class="sectors-intro-section__tile-accent" aria-hidden="true"></div>
+      </article>
+
+      <!-- Tile 3 -->
+      <article class="sectors-intro-section__tile">
+        <div class="sectors-intro-section__tile-icon" aria-hidden="true">
+          <svg data-element-type="icon" data-icon-type="svg" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4h24v24H4z" stroke="currentColor" stroke-width="1.5"></path>
+            <path d="M4 10h24" stroke="currentColor" stroke-width="1.5"></path>
+            <path d="M10 10v18" stroke="currentColor" stroke-width="1.5"></path>
+            <path d="M16 14h6M16 18h6M16 22h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"></path>
+          </svg>
+        </div>
+        <div class="sectors-intro-section__tile-content">
+          <h3 class="sectors-intro-section__tile-title">חקירות הונאה כלכלית</h3>
+          <p class="sectors-intro-section__tile-desc">זיהוי ותיעוד של מעילות, זיופים, עסקאות חשודות ופעילות פיננסית לא חוקית.</p>
+        </div>
+        <div class="sectors-intro-section__tile-accent" aria-hidden="true"></div>
+      </article>
+
+      <!-- Tile 4 -->
+      <article class="sectors-intro-section__tile">
+        <div class="sectors-intro-section__tile-icon" aria-hidden="true">
+          <svg data-element-type="icon" data-icon-type="svg" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="13" cy="13" r="8" stroke="currentColor" stroke-width="1.5"></circle>
+            <path d="M19 19l8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"></path>
+            <path d="M10 13h6M13 10v6" stroke="currentColor" stroke-width="1.5"></path>
+          </svg>
+        </div>
+        <div class="sectors-intro-section__tile-content">
+          <h3 class="sectors-intro-section__tile-title">מודיעין עסקי ו-OSINT</h3>
+          <p class="sectors-intro-section__tile-desc">איסוף וניתוח מידע על שותפים עסקיים, מתחרים, ספקים ומשקיעים — לפני כל החלטה אסטרטגית.</p>
+        </div>
+        <div class="sectors-intro-section__tile-accent" aria-hidden="true"></div>
+      </article>
+
+      <!-- Tile 5 -->
+      <article class="sectors-intro-section__tile">
+        <div class="sectors-intro-section__tile-icon" aria-hidden="true">
+          <svg data-element-type="icon" data-icon-type="svg" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 3L4 9v7c0 7 5.333 11.667 12 13 6.667-1.333 12-6 12-13V9L16 3z" stroke="currentColor" stroke-width="1.5"></path>
+            <path d="M11 16l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"></path>
+          </svg>
+        </div>
+        <div class="sectors-intro-section__tile-content">
+          <h3 class="sectors-intro-section__tile-title">בדיקות נאותות לעסקאות</h3>
+          <p class="sectors-intro-section__tile-desc">בחינה מקיפה של גורמים עסקיים לפני מיזוגים, רכישות, השקעות ושותפויות — לצמצום סיכונים.</p>
+        </div>
+        <div class="sectors-intro-section__tile-accent" aria-hidden="true"></div>
+      </article>
+
+      <!-- Tile 6 -->
+      <article class="sectors-intro-section__tile">
+        <div class="sectors-intro-section__tile-icon" aria-hidden="true">
+          <svg data-element-type="icon" data-icon-type="svg" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="10" height="10" stroke="currentColor" stroke-width="1.5"></rect>
+            <rect x="18" y="4" width="10" height="10" stroke="currentColor" stroke-width="1.5"></rect>
+            <rect x="4" y="18" width="10" height="10" stroke="currentColor" stroke-width="1.5"></rect>
+            <rect x="18" y="18" width="10" height="10" stroke="currentColor" stroke-width="1.5"></rect>
+          </svg>
+        </div>
+        <div class="sectors-intro-section__tile-content">
+          <h3 class="sectors-intro-section__tile-title">רשתות קמעונאיות ושרשרת אספקה</h3>
+          <p class="sectors-intro-section__tile-desc">חקירת גניבות מלאי, מעשי מרמה בקו הייצור, הפרות נאמנות ועסקאות עוקפות.</p>
+        </div>
+        <div class="sectors-intro-section__tile-accent" aria-hidden="true"></div>
+      </article>
+
+      <!-- Tile 7 -->
+      <article class="sectors-intro-section__tile">
+        <div class="sectors-intro-section__tile-icon" aria-hidden="true">
+          <svg data-element-type="icon" data-icon-type="svg" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 26V18M12 26V12M18 26V16M24 26V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"></path>
+            <path d="M4 8l6-4 6 4 6-4 6 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"></path>
+          </svg>
+        </div>
+        <div class="sectors-intro-section__tile-content">
+          <h3 class="sectors-intro-section__tile-title">גופים פיננסיים ומוסדיים</h3>
+          <p class="sectors-intro-section__tile-desc">תמיכה לבנקים, חברות ביטוח וגופי השקעות בחקירת תביעות, אירועי סיכון ואנומליות פיננסיות.</p>
+        </div>
+        <div class="sectors-intro-section__tile-accent" aria-hidden="true"></div>
+      </article>
+
+      <!-- Tile 8 -->
+      <article class="sectors-intro-section__tile">
+        <div class="sectors-intro-section__tile-icon" aria-hidden="true">
+          <svg data-element-type="icon" data-icon-type="svg" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="1.5"></circle>
+            <path d="M4 16h24" stroke="currentColor" stroke-width="1.5"></path>
+            <path d="M16 4c-4 4-6 8-6 12s2 8 6 12M16 4c4 4 6 8 6 12s-2 8-6 12" stroke="currentColor" stroke-width="1.5"></path>
+          </svg>
+        </div>
+        <div class="sectors-intro-section__tile-content">
+          <h3 class="sectors-intro-section__tile-title">חברות בינלאומיות ועורכי דין</h3>
+          <p class="sectors-intro-section__tile-desc">שירות מותאם לחברות זרות הפועלות בישראל ולמשרדי עורכי דין הזקוקים לממצאים מבוססים לצרכי ליטיגציה.</p>
+        </div>
+        <div class="sectors-intro-section__tile-accent" aria-hidden="true"></div>
+      </article>
+
+    </div>
+    <!-- end grid -->
+
+    <!-- Bottom note -->
+    <div class="sectors-intro-section__footnote">
+      <span class="sectors-intro-section__footnote-line" aria-hidden="true"></span>
+      <p class="sectors-intro-section__footnote-text">המשרד פועל ברישיון מטעם משרד המשפטים · חקירות עסקיות בישראל ובפעילות בינלאומית</p>
+      <span class="sectors-intro-section__footnote-line" aria-hidden="true"></span>
+    </div>
+
+  </div>
+  <!-- end container -->
+
+  <!-- Bottom divider: dark contour fade -->
+  <div class="sectors-intro-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,90 L0,48 Q60,38 120,46 T240,40 Q300,44 360,36 T480,42 Q540,38 600,44 T720,36 Q780,42 840,38 T960,44 Q1020,36 1080,42 T1200,46 L1200,90 Z" fill="#1C2328"></path>
+    </svg>
+  </div>
+
+</section>
+
+<section class="sectors-industries-section" data-layout-spec="תחומים-industries" dir="rtl">
+  <!-- Decorative scan lines -->
+  <div class="sectors-scanlines" aria-hidden="true"></div>
+  <!-- Section watermark -->
+  <div class="sectors-watermark" aria-hidden="true">03</div>
+
+  <div class="sectors-container">
+    <!-- Section Header -->
+    <div class="sectors-header">
+      <div class="sectors-label-row">
+        <span class="sectors-eyebrow">תחומי פעילות</span>
+        <span class="sectors-rule-line"></span>
+      </div>
+      <h2 class="sectors-title">הסקטורים שאנו משרתים</h2>
+      <p class="sectors-subtitle">פרד״ס חקירות מעניקה שירותי מודיעין עסקי וחקירות תאגידיות לטווח רחב של ענפי המשק — בכל מקום שבו עומדים בפני סיכון מידע, אמינות מפוקפקת או חשיפה עסקית.</p>
+    </div>
+
+    <!-- Sector Cards Grid -->
+    <div class="sectors-grid">
+
+      <!-- Card 1: Retail Chains -->
+      <article class="sector-card">
+        <div class="sector-card-inner">
+          <div class="sector-top-bar"></div>
+          <div class="sector-icon-wrap">
+            <svg data-element-type="icon" data-icon-type="svg" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 01-8 0"></path></svg>
+          </div>
+          <div class="sector-content">
+            <h3 class="sector-name">רשתות קמעונאיות</h3>
+            <p class="sector-problem"><span class="sector-label">האתגר:</span> גניבות עובדים, מרמה בקופות, דליפת מידע תפעולי ופגיעה ברווחיות.</p>
+            <p class="sector-value"><span class="sector-label">הערך:</span> חקירות פנים-ארגוניות ממוקדות לאיתור הונאות, בדיקות אמינות לצוותי ניהול ומעקב מסחרי שיטתי.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2: Financial Institutions -->
+      <article class="sector-card">
+        <div class="sector-card-inner">
+          <div class="sector-top-bar"></div>
+          <div class="sector-icon-wrap">
+            <svg data-element-type="icon" data-icon-type="svg" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"></path><line x1="12" y1="12" x2="12" y2="16"></line><line x1="10" y1="14" x2="14" y2="14"></line></svg>
+          </div>
+          <div class="sector-content">
+            <h3 class="sector-name">גופים פיננסיים</h3>
+            <p class="sector-problem"><span class="sector-label">האתגר:</span> חשיפה לסיכוני אשראי, שותפויות עסקיות בעייתיות ועסקאות עם צדדים שזהותם האמיתית לא נבדקה.</p>
+            <p class="sector-value"><span class="sector-label">הערך:</span> חקירה כלכלית מעמיקה, בדיקות Due Diligence ומיפוי רקע עסקי לפני כניסה לעסקאות מהותיות.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3: Technology Companies -->
+      <article class="sector-card">
+        <div class="sector-card-inner">
+          <div class="sector-top-bar"></div>
+          <div class="sector-icon-wrap">
+            <svg data-element-type="icon" data-icon-type="svg" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+          </div>
+          <div class="sector-content">
+            <h3 class="sector-name">חברות טכנולוגיה</h3>
+            <p class="sector-problem"><span class="sector-label">האתגר:</span> דליפת קוד קנייני, עזיבת עובדים מפתח עם נכסי ידע ורגולציה מחמירה על הגנת מידע.</p>
+            <p class="sector-value"><span class="sector-label">הערך:</span> חקירות OSINT מתקדמות, מיפוי איומים פנימיים ובדיקות אמינות לעובדים בתפקידי מפתח טרם גיוס.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4: Recruitment & Staffing -->
+      <article class="sector-card">
+        <div class="sector-card-inner">
+          <div class="sector-top-bar"></div>
+          <div class="sector-icon-wrap">
+            <svg data-element-type="icon" data-icon-type="svg" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"></path></svg>
+          </div>
+          <div class="sector-content">
+            <h3 class="sector-name">חברות גיוס והשמה</h3>
+            <p class="sector-problem"><span class="sector-label">האתגר:</span> מועמדים עם קורות חיים מזויפים, רקע פלילי מוסתר ואי-התאמה בין הצהרות לעובדות.</p>
+            <p class="sector-value"><span class="sector-label">הערך:</span> בדיקות אמינות מקיפות למועמדים, אימות רקע תעסוקתי ואקדמי ואיתור סיכוני אמינות לפני הצטרפות.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 5: Real Estate -->
+      <article class="sector-card">
+        <div class="sector-card-inner">
+          <div class="sector-top-bar"></div>
+          <div class="sector-icon-wrap">
+            <svg data-element-type="icon" data-icon-type="svg" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          </div>
+          <div class="sector-content">
+            <h3 class="sector-name">חברות נדל״ן</h3>
+            <p class="sector-problem"><span class="sector-label">האתגר:</span> עסקאות עם יזמים חשודים, ניגודי עניינים בין שותפים ועמלות שמשולמות ללא בסיס עובדתי.</p>
+            <p class="sector-value"><span class="sector-label">הערך:</span> בדיקות רקע ליזמים ומשקיעים, חקירות שותפויות עסקיות ואימות הצהרות פיננסיות לפני חתימה.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 6: International Businesses -->
+      <article class="sector-card">
+        <div class="sector-card-inner">
+          <div class="sector-top-bar"></div>
+          <div class="sector-icon-wrap">
+            <svg data-element-type="icon" data-icon-type="svg" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"></path></svg>
+          </div>
+          <div class="sector-content">
+            <h3 class="sector-name">חברות בינלאומיות</h3>
+            <p class="sector-problem"><span class="sector-label">האתגר:</span> כניסה לשוק ישראלי ללא הכרת הסביבה העסקית המקומית, שותפים לא מוכרים ורגולציה מורכבת.</p>
+            <p class="sector-value"><span class="sector-label">הערך:</span> מודיעין עסקי מקומי, בדיקות שותפים ישראלים ומיפוי תחרות מבוסס נתונים עבור חברות הנכנסות לישראל.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 7: Import & Export -->
+      <article class="sector-card">
+        <div class="sector-card-inner">
+          <div class="sector-top-bar"></div>
+          <div class="sector-icon-wrap">
+            <svg data-element-type="icon" data-icon-type="svg" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+          </div>
+          <div class="sector-content">
+            <h3 class="sector-name">יבוא וייצוא</h3>
+            <p class="sector-problem"><span class="sector-label">האתגר:</span> ספקים זרים לא מאומתים, עסקאות בינלאומיות עם גורמים עלומים וסיכוני עמידה ברגולציה.</p>
+            <p class="sector-value"><span class="sector-label">הערך:</span> בדיקות ספקים ושותפים בחו״ל, מיפוי רשתות עסקיות בינלאומיות ואיתור גורמים בעייתיים בשרשרת האספקה.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 8: Family Offices -->
+      <article class="sector-card">
+        <div class="sector-card-inner">
+          <div class="sector-top-bar"></div>
+          <div class="sector-icon-wrap">
+            <svg data-element-type="icon" data-icon-type="svg" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          </div>
+          <div class="sector-content">
+            <h3 class="sector-name">משפחות הון ו-Family Offices</h3>
+            <p class="sector-problem"><span class="sector-label">האתגר:</span> הגנה על עושר משפחתי, בדיקת שותפים עסקיים קרובים וחשיפה לאנשי אמון שמנצלים את מעמדם.</p>
+            <p class="sector-value"><span class="sector-label">הערך:</span> חקירות דיסקרטיות ברמה הגבוהה ביותר, בדיקות עמוקות של מנהלי נכסים ויועצים ואיתור ניגודי עניינים נסתרים.</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+    <!-- End Grid -->
+
+    <!-- Bottom CTA strip -->
+    <div class="sectors-cta-strip">
+      <p class="sectors-cta-text">הסקטור שלכם אינו ברשימה? <strong>פרד״ס חקירות</strong> מתאימה פתרונות חקירה לכל ענף עסקי.</p>
+      <a href="/contact" class="sectors-cta-btn">לייעוץ ראשוני ללא עלות</a>
+    </div>
+  </div>
+
+  <!-- Bottom angled divider -->
+  <div class="sectors-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,80 L0,55 L1200,20 L1200,80 Z" fill="#EAE5DC"></path>
+    </svg>
+  </div>
+</section>
+
+<section class="sectors-use-cases-section" data-layout-spec="תחומים-use-cases" dir="rtl">
+
+  <!-- Background texture overlay -->
+  <div class="sectors-bg-texture" aria-hidden="true"></div>
+
+  <!-- Section Header -->
+  <div class="sectors-header-container">
+    <div class="sectors-header-inner">
+      <span class="sectors-eyebrow">תחומי פעילות</span>
+      <h2 class="sectors-main-title">מצבים עסקיים שדורשים חקירה מקצועית</h2>
+      <p class="sectors-subtitle">מודיעין עסקי מדויק ודיסקרטי — בכל שלב קריטי בחיי הארגון</p>
+    </div>
+  </div>
+
+  <!-- Case Panel 1: Internal Threats -->
+  <article class="sectors-case-panel sectors-panel-1">
+    <div class="sectors-panel-container">
+
+      <!-- Content Side -->
+      <div class="sectors-panel-content">
+        <div class="sectors-panel-number" aria-hidden="true">01</div>
+        <div class="sectors-panel-tag">חקירות פנים ארגוניות</div>
+        <h3 class="sectors-panel-title">חשד לגניבה, הונאה או ניגוד עניינים מצד עובד</h3>
+        <p class="sectors-panel-body">כאשר מנהל בכיר, עובד מפתח או גורם פנימי מעורר חשד לפגיעה בנכסי החברה — בין אם מדובר בגניבת מידע, שחיתות, ניגוד עניינים או פעילות מול מתחרים — נדרשת חקירה מוסדית מבוקרת ומבוססת ראיות.</p>
+        <p class="sectors-panel-body">פרד״ס חקירות מבצעת חקירות פנים ארגוניות תוך שמירה על סודיות מוחלטת, תוך שימוש בשיטות חקירה מתקדמות ומודיעין אנושי — ומספקת ממצאים מתועדים שיכולים לשמש בהליכים משפטיים ומשמעתיים.</p>
+        <ul class="sectors-panel-list">
+          <li><span class="sectors-list-icon" aria-hidden="true"><svg data-element-type="icon" data-icon-type="svg" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.5"></circle><path d="M4 7l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span>גניבת מידע עסקי רגיש</span></li>
+          <li><span class="sectors-list-icon" aria-hidden="true"><svg data-element-type="icon" data-icon-type="svg" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.5"></circle><path d="M4 7l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span>שחיתות ושוחד פנים ארגוני</span></li>
+          <li><span class="sectors-list-icon" aria-hidden="true"><svg data-element-type="icon" data-icon-type="svg" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.5"></circle><path d="M4 7l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span>פעילות עסקית מקבילה על חשבון המעסיק</span></li>
+          <li><span class="sectors-list-icon" aria-hidden="true"><svg data-element-type="icon" data-icon-type="svg" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.5"></circle><path d="M4 7l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span>ניגוד עניינים בעסקאות רכש</span></li>
+        </ul>
+      </div>
+
+      <!-- Image Side -->
+      <figure class="sectors-panel-image-wrap">
+        <div class="sectors-image-overlay" aria-hidden="true"></div>
+        <img data-placeholder="sectors-use-cases-image-1" data-context="A dimly lit corporate office environment at night — a desk with scattered confidential documents, a laptop screen with spreadsheets, and a subtle sense of forensic scrutiny. Muted tones of dark navy and warm parchment, evoking internal investigation and corporate intelligence. No people visible. Premium, editorial, understated." width="600" height="420" src="/assets/site-sectors-use-cases-image-1.webp" alt="חקירה פנים ארגונית — עדויות ומסמכים עסקיים" class="sectors-panel-img">
+        <div class="sectors-image-accent-line" aria-hidden="true"></div>
+      </figure>
+
+    </div>
+  </article>
+
+  <!-- Thin separator -->
+  <div class="sectors-rule-separator" aria-hidden="true"></div>
+
+  <!-- Case Panel 2: Partner / Investor Due Diligence -->
+  <article class="sectors-case-panel sectors-panel-2">
+    <div class="sectors-panel-container sectors-panel-container--reversed">
+
+      <!-- Image Side -->
+      <figure class="sectors-panel-image-wrap">
+        <div class="sectors-image-overlay" aria-hidden="true"></div>
+        <img data-placeholder="sectors-use-cases-image-2" data-context="Two business professionals shaking hands across a conference table covered with financial reports and due diligence folders. The atmosphere is formal and cautious — warm ambient lighting, dark wood table, documents partially visible. Suggests high-stakes business partnership evaluation. Premium editorial style, no faces clearly visible." width="600" height="420" src="/assets/site-sectors-use-cases-image-2.webp" alt="בדיקת אמינות שותף עסקי ומשקיע" class="sectors-panel-img">
+        <div class="sectors-image-accent-line sectors-image-accent-line--alt" aria-hidden="true"></div>
+      </figure>
+
+      <!-- Content Side -->
+      <div class="sectors-panel-content">
+        <div class="sectors-panel-number" aria-hidden="true">02</div>
+        <div class="sectors-panel-tag">בדיקות אמינות ונאותות</div>
+        <h3 class="sectors-panel-title">בחינת שותף עסקי, משקיע או גורם חיצוני לפני כניסה לעסקה</h3>
+        <p class="sectors-panel-body">לפני חתימה על הסכם שיתוף פעולה, כניסת משקיע חדש, מיזוג, רכישה או התקשרות עם ספק אסטרטגי — חשוב לאמת את מהימנות הצד השני. מוניטין, רקע פיננסי, היסטוריה עסקית וקשרים עלולים להסתיר סיכונים שלא גולו בגלוי.</p>
+        <p class="sectors-panel-body">בדיקות האמינות של פרד״ס חקירות מתבססות על מודיעין עסקי מעמיק, OSINT מתקדם ובחינה שיטתית של רקע הגורם הנבדק — ומספקות לכם תמונה מלאה לפני קבלת ההחלטה.</p>
+        <ul class="sectors-panel-list">
+          <li><span class="sectors-list-icon" aria-hidden="true"><svg data-element-type="icon" data-icon-type="svg" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.5"></circle><path d="M4 7l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span>בדיקת רקע פיננסי ועסקי מעמיקה</span></li>
+          <li><span class="sectors-list-icon" aria-hidden="true"><svg data-element-type="icon" data-icon-type="svg" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.5"></circle><path d="M4 7l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span>חשיפת מידע שלא גולה ביוזמת הצד השני</span></li>
+          <li><span class="sectors-list-icon" aria-hidden="true"><svg data-element-type="icon" data-icon-type="svg" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.5"></circle><path d="M4 7l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span>בחינת קשרים עסקיים ורגולטוריים</span></li>
+          <li><span class="sectors-list-icon" aria-hidden="true"><svg data-element-type="icon" data-icon-type="svg" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.5"></circle><path d="M4 7l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span>זיהוי סיכוני מוניטין לפני כניסה לעסקה</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </article>
+
+  <!-- Thin separator -->
+  <div class="sectors-rule-separator" aria-hidden="true"></div>
+
+  <!-- Case Panel 3: Pre-Appointment Screening -->
+  <article class="sectors-case-panel sectors-panel-3">
+    <div class="sectors-panel-container">
+
+      <!-- Content Side -->
+      <div class="sectors-panel-content">
+        <div class="sectors-panel-number" aria-hidden="true">03</div>
+        <div class="sectors-panel-tag">סינון טרום מינוי</div>
+        <h3 class="sectors-panel-title">בדיקת מינויים רגישים ואישורי כניסה לתפקידים בכירים</h3>
+        <p class="sectors-panel-body">מינוי אדם לתפקיד בכיר — מנהל כספים, מנכ״ל, שותף, נושא משרה או עובד עם גישה למידע רגיש — מצריך יותר מראיון עבודה. בדיקת אמינות מקיפה לפני המינוי מפחיתה סיכונים ארגוניים, מגנה על נכסי החברה ומונעת מינויים בעייתיים.</p>
+        <p class="sectors-panel-body">פרד״ס חקירות מספקת שירותי חקירות עסקיות בישראל לארגונים, מחלקות משאבי אנוש, חברות השמה ומוסדות פיננסיים — עם דוחות מפורטים, מבוססי עובדות, ותוך שמירה על עקרונות חוקיים ואתיים מחמירים.</p>
+        <ul class="sectors-panel-list">
+          <li><span class="sectors-list-icon" aria-hidden="true"><svg data-element-type="icon" data-icon-type="svg" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.5"></circle><path d="M4 7l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span>בדיקת עבר פלילי, פיננסי ומקצועי</span></li>
+          <li><span class="sectors-list-icon" aria-hidden="true"><svg data-element-type="icon" data-icon-type="svg" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.5"></circle><path d="M4 7l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span>אימות ניסיון, תארים ואישורים מקצועיים</span></li>
+          <li><span class="sectors-list-icon" aria-hidden="true"><svg data-element-type="icon" data-icon-type="svg" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.5"></circle><path d="M4 7l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span>בחינת מוניטין ורקע בתפקידים קודמים</span></li>
+          <li><span class="sectors-list-icon" aria-hidden="true"><svg data-element-type="icon" data-icon-type="svg" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.5"></circle><path d="M4 7l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span>בדיקות התאמה לתפקידי אמון ורגישות גבוהה</span></li>
+        </ul>
+      </div>
+
+      <!-- Image Side -->
+      <figure class="sectors-panel-image-wrap">
+        <div class="sectors-image-overlay" aria-hidden="true"></div>
+        <img data-placeholder="sectors-use-cases-image-3" data-context="A formal personnel file or dossier folder open on a clean desk, with a printed CV, official stamps, and a magnifying glass nearby. The setting suggests careful pre-employment screening and background verification. Warm parchment tones, dark leather folder, controlled editorial lighting. Premium, discreet, corporate atmosphere." width="600" height="420" src="/assets/site-sectors-use-cases-image-3.webp" alt="בדיקת אמינות לפני מינוי לתפקיד בכיר" class="sectors-panel-img">
+        <div class="sectors-image-accent-line" aria-hidden="true"></div>
+      </figure>
+
+    </div>
+  </article>
+
+  <!-- Bottom CTA Strip -->
+  <div class="sectors-cta-strip">
+    <div class="sectors-cta-inner">
+      <p class="sectors-cta-text">לכל מצב עסקי רגיש — פרד״ס חקירות מוכנה להיות השותף הדיסקרטי שלכם</p>
+      <a href="/contact" class="sectors-cta-btn">לפגישת ייעוץ ראשונית</a>
+    </div>
+  </div>
+
+  <!-- Bottom Divider: petrol gradient rise -->
+  <div class="sectors-divider-wrapper" aria-hidden="true">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,90 L0,52 Q120,38 240,50 T480,42 Q600,50 720,38 T960,46 Q1080,38 1200,50 L1200,90 Z" fill="#1C2328"></path>
+      <path d="M0,90 L0,65 Q150,55 300,63 T600,56 Q750,63 900,55 T1200,62 L1200,90 Z" fill="#1C2328"></path>
+    </svg>
+  </div>
+
+</section>
+
+<section class="sectors-trust-signals-section" data-layout-spec="תחומים-trust-signals" dir="rtl">
+  <!-- Decorative scan lines -->
+  <div class="sts-scanlines" aria-hidden="true"></div>
+
+  <div class="sts-container">
+
+    <!-- Section Header -->
+    <div class="sts-header">
+      <span class="sts-eyebrow">מדוע בוחרים בנו</span>
+      <h2 class="sts-title">מחויבות שאין בה פשרות</h2>
+      <div class="sts-title-rule" aria-hidden="true"></div>
+    </div>
+
+    <!-- 2x3 Trust Matrix -->
+    <div class="sts-matrix">
+
+      <article class="sts-card">
+        <div class="sts-card-icon" aria-hidden="true">
+          <svg data-element-type="icon" data-icon-type="svg" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="1" width="34" height="34" rx="1" stroke="currentColor" stroke-width="1.2"></rect>
+            <path d="M9 18h18M9 12h12M9 24h8" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"></path>
+            <rect x="22" y="20" width="8" height="6" rx="0" stroke="currentColor" stroke-width="1.2"></rect>
+          </svg>
+        </div>
+        <div class="sts-card-content">
+          <h3 class="sts-card-title">סודיות מוחלטת</h3>
+          <p class="sts-card-text">כל מידע המועבר אלינו מוגן בפרוטוקולי דיסקרטיות מחמירים. אנו מתחייבים לשמירה על פרטיות מלאה של הלקוח, המידע, והממצאים — ללא יוצא מן הכלל.</p>
+        </div>
+      </article>
+
+      <article class="sts-card">
+        <div class="sts-card-icon" aria-hidden="true">
+          <svg data-element-type="icon" data-icon-type="svg" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="15" stroke="currentColor" stroke-width="1.2"></circle>
+            <path d="M18 8v10l6 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"></path>
+          </svg>
+        </div>
+        <div class="sts-card-content">
+          <h3 class="sts-card-title">אמינות מידע בזמן אמת</h3>
+          <p class="sts-card-text">ממצאינו מבוססים על מקורות מאומתים, שיטות OSINT מתקדמות ומודיעין אנושי — ומועברים ללקוח בצורה מדויקת, מהירה, ומבוססת ראיות.</p>
+        </div>
+      </article>
+
+      <article class="sts-card">
+        <div class="sts-card-icon" aria-hidden="true">
+          <svg data-element-type="icon" data-icon-type="svg" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 3L4 10v9c0 7.5 6 13.5 14 15 8-1.5 14-7.5 14-15V10L18 3z" stroke="currentColor" stroke-width="1.2"></path>
+            <path d="M12 18l4 4 8-8" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"></path>
+          </svg>
+        </div>
+        <div class="sts-card-content">
+          <h3 class="sts-card-title">פעילות חוקית ואתית</h3>
+          <p class="sts-card-text">המשרד פועל ברישיון מטעם משרד המשפטים בישראל. כל חקירה מתבצעת במסגרת החוק, תוך שמירה על אמות מידה אתיות מחמירות ועקרונות שקיפות מלאה ללקוח.</p>
+        </div>
+      </article>
+
+      <article class="sts-card">
+        <div class="sts-card-icon" aria-hidden="true">
+          <svg data-element-type="icon" data-icon-type="svg" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 28c0-6 5-10 12-10s12 4 12 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"></path>
+            <circle cx="18" cy="12" r="6" stroke="currentColor" stroke-width="1.2"></circle>
+            <path d="M2 22c1-4 4-6 8-6M34 22c-1-4-4-6-8-6" stroke="currentColor" stroke-width="1.1" stroke-linecap="square" stroke-dasharray="2 2"></path>
+          </svg>
+        </div>
+        <div class="sts-card-content">
+          <h3 class="sts-card-title">היקף חקירה מותאם אישית</h3>
+          <p class="sts-card-text">אנו מגדירים יחד עם הלקוח את גבולות ומטרות החקירה. כל מנדט מעוצב סביב הצרכים הספציפיים של הארגון — ללא תבניות גנריות.</p>
+        </div>
+      </article>
+
+      <article class="sts-card">
+        <div class="sts-card-icon" aria-hidden="true">
+          <svg data-element-type="icon" data-icon-type="svg" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="1.2"></circle>
+            <path d="M5 18c3-5 7-8 13-8s10 3 13 8" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"></path>
+            <ellipse cx="18" cy="18" rx="5" ry="14" stroke="currentColor" stroke-width="1"></ellipse>
+            <path d="M4 18h28" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"></path>
+          </svg>
+        </div>
+        <div class="sts-card-content">
+          <h3 class="sts-card-title">ניסיון בינלאומי</h3>
+          <p class="sts-card-text">ניסיון מוכח בחקירות חוצות גבולות, הכוללות חברות זרות, שותפויות בינלאומיות, ועסקאות גלובליות — תוך הכרות עמוקה עם הסביבה העסקית הבינלאומית.</p>
+        </div>
+      </article>
+
+      <article class="sts-card">
+        <div class="sts-card-icon" aria-hidden="true">
+          <svg data-element-type="icon" data-icon-type="svg" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 4l3 9h9l-7 5 3 9-8-6-8 6 3-9-7-5h9z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="miter"></path>
+          </svg>
+        </div>
+        <div class="sts-card-content">
+          <h3 class="sts-card-title">קשרי אמון לטווח ארוך</h3>
+          <p class="sts-card-text">לקוחותינו — מנכ״לים, מנהלי כספים, גופים פיננסיים ועורכי דין — בוחרים לשוב אלינו שוב ושוב. האמון שלנו נבנה על תוצאות, לא על הבטחות.</p>
+        </div>
+      </article>
+
+    </div>
+    <!-- End Matrix -->
+
+    <!-- Closing paragraph -->
+    <div class="sts-closing">
+      <p>לקוחות מוסדיים ומנהלים בכירים מעריכים מעל לכל שני דברים: טיפול שקט ובלתי נראה, ודיווח ברור שניתן לפעול לפיו. אנו בנינו את שיטת העבודה שלנו סביב שתי הדרישות הללו — כך שכל מנדט מסתיים בממצאים מדויקים, מוצגים בצורה שמאפשרת קבלת החלטות מיידית ברמת ההנהלה.</p>
+    </div>
+
+  </div>
+
+  <!-- Bottom parchment divider -->
+  <div class="sts-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 72" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,72 L0,32 Q60,28 120,34 T240,30 Q300,34 360,28 T480,32 Q540,28 600,34 T720,30 Q780,34 840,28 T960,32 Q1020,28 1080,34 T1200,30 L1200,72 Z" fill="#EDE6D6"></path>
+    </svg>
+  </div>
+
+</section>
+
+<section class="sectors-cta-section" data-layout-spec="תחומים-cta" dir="rtl">
+  <div class="sectors-cta-container">
+    <div class="sectors-cta-accent-line" aria-hidden="true"></div>
+    <div class="sectors-cta-inner">
+      <span class="sectors-cta-eyebrow">צרו קשר</span>
+      <h2 class="sectors-cta-heading">מוכנים להתחיל שיחה חסויה?</h2>
+      <p class="sectors-cta-body">אם הארגון שלכם מתמודד עם סוגיות רגישות — בין אם מדובר בבדיקת אמינות, חקירה פנים-ארגונית, מודיעין עסקי או חשד להונאה — אנו מזמינים אתכם לפנות אלינו לשיחת היכרות ראשונית, ללא כל התחייבות. הצוות שלנו מטפל בכל פנייה בדיסקרטיות מלאה ובמקצועיות גבוהה, תחת רישיון משרד המשפטים.</p>
+      <div class="sectors-cta-actions">
+        <a href="/contact" class="sectors-cta-btn-primary">לשיחת ייעוץ חסויה</a>
+        
+      </div>
+    </div>
+    <div class="sectors-cta-divider-rule" aria-hidden="true"></div>
+    <div class="sectors-cta-trust">
+      <div class="sectors-cta-trust-item">
+        <i class="fas fa-shield-alt" aria-hidden="true"></i>
+        <span>רישיון משרד המשפטים</span>
+      </div>
+      <div class="sectors-cta-trust-item">
+        <i class="fas fa-lock" aria-hidden="true"></i>
+        <span>דיסקרטיות מוחלטת</span>
+      </div>
+      <div class="sectors-cta-trust-item">
+        <i class="fas fa-balance-scale" aria-hidden="true"></i>
+        <span>פעילות חוקית ואתית</span>
+      </div>
+      <div class="sectors-cta-trust-item">
+        <i class="fas fa-chart-line" aria-hidden="true"></i>
+        <span>ממצאים מבוססי ראיות</span>
+      </div>
+    </div>
+  </div>
+</section>
+  </main>
+  
+  <footer class="site-footer" dir="rtl">
+  <div class="footer-main">
+    <div class="footer-container">
+      <div class="footer-grid">
+
+        <!-- Column 1: Company Info -->
+        <div class="footer-col footer-col--brand">
+          <div class="footer-logo-wrap">
+            <img src="/assets/logo.webp" alt="פרד״ס חקירות" class="logo">
+          </div>
+          <p class="footer-tagline">חקירות עסקיות | מודיעין עסקי | בדיקות אמינות</p>
+          <p class="footer-desc">פרד״ס חקירות מספקת שירותי חקירה עסקית ומודיעין מקצועי ברמה הגבוהה ביותר, בדיסקרטיות מלאה ובאמינות מוחלטת.</p>
+          <div class="footer-accent-line"></div>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div class="footer-col footer-col--nav">
+          <h3 class="footer-heading"><span class="footer-heading-marker"></span>ניווט מהיר</h3>
+          <ul class="footer-nav">
+            <li><a href="/">בית</a></li>
+            <li><a href="/about">אודות</a></li>
+            <li><a href="/services">שירותים</a></li>
+            <li><a href="/sectors">תחומים</a></li>
+            <li><a href="/contact">צור קשר</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Contact Info -->
+        <div class="footer-col footer-col--contact">
+          <h3 class="footer-heading"><span class="footer-heading-marker"></span>פרטי התקשרות</h3>
+          <ul class="footer-contact">
+            <li>
+              <span class="contact-icon"><i class="fas fa-envelope"></i></span>
+              <span class="contact-text"><a href="mailto:[business_email]">[business_email]</a></span>
+            </li>
+            <li>
+              <span class="contact-icon"><i class="fas fa-phone"></i></span>
+              <span class="contact-text"><a href="tel:[business_phone]">[business_phone]</a></span>
+            </li>
+            <li><a href="/"><span class="contact-icon"><i class="fas fa-map-marker-alt"></i></span>
+              <span class="contact-text">[business_address]</span></a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Social Media -->
+        <div class="footer-col footer-col--social">
+          <h3 class="footer-heading"><span class="footer-heading-marker"></span>עקבו אחרינו</h3>
+          <div class="footer-social">
+            
+            
+            
+          </div>
+          <div class="footer-badge">
+            <span class="badge-icon"><i class="fas fa-shield-alt"></i></span>
+            <span class="badge-text">חוקר פרטי מורשה</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="footer-bottom">
+    <div class="footer-container">
+      <div class="footer-bottom-inner">
+        <p class="footer-copyright">© 2026 פרד״ס חקירות. כל הזכויות שמורות.</p>
+        <div class="footer-legal">
+          <a href="/privacy">מדיניות פרטיות</a>
+          <span class="footer-legal-sep"></span>
+          <a href="/terms">תנאי שימוש</a>
+          <span class="footer-legal-sep"></span>
+          <a href="/accessibility">נגישות</a>
+          <span class="footer-legal-sep"></span>
+          <a href="https://zappy5.com" target="_blank" class="zappy-attribution">נוצר באמצעות Zappy</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+  
+  
+  
+  <div data-integration="accessibility:toolbar"></div>
+
+    <script src="/script.js"></script>
+
+    <script id="zappy-mobile-submenu-script">
+    (function() {
+      function initMobileSubmenuToggles() {
+        if (window.innerWidth > 768) {
+          document.querySelectorAll('.mobile-submenu-toggle').forEach(function(btn) { btn.remove(); });
+          document.querySelectorAll('.sub-menu.mobile-expanded').forEach(function(menu) { menu.classList.remove('mobile-expanded'); });
+          return;
+        }
+        var items = document.querySelectorAll('.nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu)');
+        items.forEach(function(li) {
+          if (li.querySelector('.mobile-submenu-toggle')) return;
+          var submenu = li.querySelector('.sub-menu');
+          var parentLink = li.querySelector(':scope > a');
+          if (!submenu || !parentLink) return;
+          var toggleBtn = document.createElement('button');
+          toggleBtn.className = 'mobile-submenu-toggle';
+          toggleBtn.setAttribute('aria-label', 'Toggle submenu');
+          toggleBtn.setAttribute('type', 'button');
+          parentLink.insertAdjacentElement('afterend', toggleBtn);
+          toggleBtn.addEventListener('click', function(e) {
+            e.preventDefault(); e.stopPropagation();
+            document.querySelectorAll('.sub-menu.mobile-expanded').forEach(function(menu) {
+              if (menu !== submenu) { menu.classList.remove('mobile-expanded'); var t = menu.parentElement.querySelector('.mobile-submenu-toggle'); if(t) t.classList.remove('expanded'); }
+            });
+            submenu.classList.toggle('mobile-expanded');
+            toggleBtn.classList.toggle('expanded');
+          });
+        });
+      }
+      if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initMobileSubmenuToggles); }
+      else { initMobileSubmenuToggles(); }
+      var resizeTimer; window.addEventListener('resize', function() { clearTimeout(resizeTimer); resizeTimer = setTimeout(initMobileSubmenuToggles, 250); });
+      // Re-initialize when mobile menu becomes visible (MutationObserver)
+      var observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+          if (mutation.type === 'attributes') {
+            var target = mutation.target;
+            if (target.classList && (target.classList.contains('active') || target.classList.contains('open'))) {
+              setTimeout(initMobileSubmenuToggles, 100);
+            }
+          }
+        });
+      });
+      setTimeout(function() {
+        document.querySelectorAll('.mobile-menu, .nav-menu, #navMenu, nav').forEach(function(menu) {
+          observer.observe(menu, { attributes: true, attributeFilter: ['class', 'style'] });
+        });
+      }, 500);
+    })();
+    </script>
+
+    <script id="zappy-navbar-scroll-effect">
+    (function(){
+      var nb=document.querySelector('nav.navbar,.navbar:not(.zappy-catalog-menu)');
+      var cm=document.querySelector('.zappy-catalog-menu,#zappy-catalog-menu');
+      if(!nb)return;
+      var fb='rgba(234,229,220,0.85)';
+      var th=60;
+      var rs=getComputedStyle(document.documentElement);
+      var td=rs.getPropertyValue('--text-dark').trim()||'#1a1a1a';
+      var tl=rs.getPropertyValue('--text-light').trim()||'#ffffff';
+      var st=true?td:tl;
+      nb.style.transition='background 0.3s ease,backdrop-filter 0.3s ease,-webkit-backdrop-filter 0.3s ease,box-shadow 0.3s ease';
+      if(cm)cm.style.transition='background 0.3s ease,backdrop-filter 0.3s ease,-webkit-backdrop-filter 0.3s ease';
+      var neSel='a,.navbar-brand,.navbar-brand a,.dropdown-toggle,.mobile-toggle,.phone-header-btn,.mobile-hamburger-btn,.mobile-close-btn,.mobile-submenu-toggle,.nav-link';
+      var skipCls=['cart-link','login-link','nav-search-toggle','search-toggle'];
+      function sTC(c,clr){var els=c.querySelectorAll(neSel);for(var i=0;i<els.length;i++){var sk=false;if(els[i].closest('.sub-menu')||els[i].closest('.dropdown-menu')){sk=true;}for(var j=0;j<skipCls.length;j++){if(els[i].classList.contains(skipCls[j])){sk=true;break;}}if(!sk)els[i].style.setProperty('color',clr,'important');}}
+      function cTC(c){var els=c.querySelectorAll(neSel);for(var i=0;i<els.length;i++){if(els[i].closest('.sub-menu')||els[i].closest('.dropdown-menu'))continue;els[i].style.removeProperty('color');}}
+      function applyScrolled(){
+        nb.classList.add('scrolled');
+        if(window.innerWidth>768){
+          nb.style.setProperty('--frosted-text',st);
+          nb.style.setProperty('background-image','none','important');
+          nb.style.setProperty('background-color',fb,'important');
+          nb.style.backdropFilter='blur(12px)';nb.style.webkitBackdropFilter='blur(12px)';nb.style.boxShadow='0 2px 16px rgba(0,0,0,0.12)';
+          sTC(nb,st);
+        }
+        if(cm){cm.classList.add('scrolled');if(window.innerWidth>768){cm.style.setProperty('background',fb,'important');cm.style.setProperty('backdrop-filter','blur(12px)','important');cm.style.setProperty('-webkit-backdrop-filter','blur(12px)','important');sTC(cm,st);}}
+      }
+      function onS(){
+        if(window._zappyNavNoDarkHero) return;
+        if(window.innerWidth<=768){nb.classList.remove('scrolled');cTC(nb);if(cm){cm.classList.remove('scrolled');cTC(cm);}return;}
+        var y=window.scrollY||window.pageYOffset;
+        if(y>th){
+          nb.classList.add('scrolled');nb.style.setProperty('background-color',fb,'important');nb.style.setProperty('background-image','none','important');
+          nb.style.setProperty('--frosted-text',st);nb.style.backdropFilter='blur(12px)';nb.style.webkitBackdropFilter='blur(12px)';nb.style.boxShadow='0 2px 16px rgba(0,0,0,0.12)';
+          sTC(nb,st);
+          if(cm){cm.classList.add('scrolled');cm.style.setProperty('background',fb,'important');cm.style.setProperty('backdrop-filter','blur(12px)','important');cm.style.setProperty('-webkit-backdrop-filter','blur(12px)','important');sTC(cm,st);}
+        }else{
+          nb.classList.remove('scrolled');nb.style.setProperty('background-color','transparent','important');nb.style.removeProperty('background-image');
+          nb.style.removeProperty('--frosted-text');nb.style.backdropFilter='none';nb.style.webkitBackdropFilter='none';nb.style.boxShadow='none';
+          cTC(nb);
+          if(cm){cm.classList.remove('scrolled');cm.style.setProperty('background','transparent','important');cm.style.setProperty('backdrop-filter','none','important');cm.style.setProperty('-webkit-backdrop-filter','none','important');cTC(cm);}
+        }
+      }
+      function sLum(rv,gv,bv){rv/=255;gv/=255;bv/=255;rv=rv<=0.03928?rv/12.92:Math.pow((rv+0.055)/1.055,2.4);gv=gv<=0.03928?gv/12.92:Math.pow((gv+0.055)/1.055,2.4);bv=bv<=0.03928?bv/12.92:Math.pow((bv+0.055)/1.055,2.4);return 0.2126*rv+0.7152*gv+0.0722*bv;}
+      window.addEventListener('scroll',onS,{passive:true});
+      window.addEventListener('resize',onS,{passive:true});
+      onS();
+      var heroEl=document.querySelector('section[class*="hero"],[data-hero-type],main>section:first-child');
+      var hasDH=false;
+      if(heroEl){var hCs=getComputedStyle(heroEl);var hBI=hCs.backgroundImage;if(hBI&&hBI!=='none'){if(hBI.indexOf('url(')!==-1){var hM2=hCs.backgroundColor.match(/\d+/g);if(hM2&&hM2.length>=3){hasDH=sLum(parseInt(hM2[0]),parseInt(hM2[1]),parseInt(hM2[2]))<0.4;}else{hasDH=true;}}else if(hBI.indexOf('gradient')!==-1){var cM=hBI.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/g);if(cM&&cM.length>0){var tLm=0;for(var ci=0;ci<cM.length;ci++){var pts=cM[ci].match(/\d+/g);tLm+=sLum(parseInt(pts[0]),parseInt(pts[1]),parseInt(pts[2]));}hasDH=(tLm/cM.length)<0.4;}else{hasDH=true;}}else{hasDH=true;}}else{var hM=hCs.backgroundColor.match(/\d+/g);if(hM&&hM.length>=3){hasDH=sLum(parseInt(hM[0]),parseInt(hM[1]),parseInt(hM[2]))<0.4;}}}
+      if(!hasDH){window.removeEventListener('scroll',onS);window.removeEventListener('resize',onS);applyScrolled();window._zappyNavNoDarkHero=true;}
+    })();
+    </script>
+</body>
+</html>
